@@ -14,9 +14,105 @@ network:
   ethernets:
     ens18:
       dhcp4: no
-      addresses: [10.0.17.20/24]
+      addresses: [10.0.17.120/24]
       routes:
         - to: default
           via: 10.0.17.2
       nameservers:
         addresses: [8.8.8.8, 8.8.4.4]
+
+Fw01 configuration - 
+Set hostname - 
+configure
+set system host-name fw01-jeffrey
+commit
+save
+exit 
+
+Set up Network interfaces - 
+configure
+set interfaces ethernet ethX description "Interface Description" 
+set interfaces ethernet ethX address "IPAddress/Mask"
+commit
+save
+exit
+
+Set up Gateway and DNS - 
+configure 
+set protocols static route 0.0.0.0/0 next-hop 10.0.17.2
+set system name-server 10.0.17.2
+commit
+save
+
+Web01 Configuration - 
+Set hostname -
+sudo su 
+nmtui
+Set system hostname  
+
+Change IP address - 
+nmtui
+Edit a Connection
+ens18
+IPv4 Configuration 
+Change Addresses to 172.16.50.3/29
+Change Gateway and DNS servers to 172.16.50.2
+
+Create new Sudo User - 
+sudo su
+useradd "Username" 
+passwd "Username" 
+usermod -aG wheel "username" 
+
+Configuring fw01 for NAT and DNS Forwarding on fw01 - 
+configure 
+set nat source rule 10 description "NAT FROM DMZ to WAN" 
+set nat source rule 10 outbound-interface name eth0
+set nat source rule 10 source address 172.16.50.0/29
+set nat source rule 10 rule 10 translation address masquerade
+commit
+save
+
+Configuring fw01 for DNS forwarding 
+set service dns forwarding listen-address 172.16.50.2
+set service dns forwarding allow-from 172.16.50.0/29
+set service dns forwarding system
+commit
+save 
+
+log01 Configuration - 
+Set hostname -
+sudo su 
+nmtui
+Set system hostname  
+
+Change IP address - 
+nmtui
+Edit a Connection
+ens18
+IPv4 Configuration 
+Change Addresses to 172.16.50.5/29
+Change Gateway and DNS servers to 172.16.50.2
+
+Create new Sudo User - 
+sudo su
+useradd "Username" 
+passwd "Username" 
+usermod -aG wheel "username" 
+
+Configure httpd on web01 - 
+sudo yum install httpd -y
+sudo systemctl start httpd
+sudo systemctl enable httpd
+sudo systemctl status httpd
+
+Configure Firewall on web01 - 
+sudo firewall-cmd --permanent --add-service=http
+sudo firewall-cmd --permanent --add-service=https
+sudo firewall-cmd --reload
+
+Configuring rsyslog services on log01
+sudo firewall-cmd --permanent --add-port=514/udp # Allow UDP port 514
+sudo firewall-cmd --permanent --add-port=514/tcp # Allow TCP port 514
+sudo firewall-cmd --reload # Reload firewall to apply changes
+sudo firewall-cmd --list-ports # Verify the ports are open
