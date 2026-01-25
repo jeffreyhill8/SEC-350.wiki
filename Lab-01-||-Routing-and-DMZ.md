@@ -1,41 +1,44 @@
-Configuring rw01 - 
-Change Password - 
-passwd 
-Add new Sudo User Account - 
-sudo adduser "Username" 
-sudo usermod -aG sudo "Username" 
-Set Hostname -
-sudo hostnamectl set-hostname "Hostname" 
-Set Network Configurations - 
-Sudo nano /etc/netplan/01-network-manager-all.yaml
-network: 
-  version: 2
-  renderer: networkd
-  ethernets:
-    ens18:
-      dhcp4: no
-      addresses: [10.0.17.120/24]
-      routes:
-        - to: default
-          via: 10.0.17.2
-      nameservers:
-        addresses: [8.8.8.8, 8.8.4.4]
+# Main Overview 
 
-Fw01 configuration - 
-Set hostname - 
-configure
-set system host-name fw01-jeffrey
-commit
-save
-exit 
+# Notes on Completion 
+## Configuring rw01 - 
+- Change Password - 
+> passwd 
+- Add new Sudo User Account - 
+> sudo adduser "Username" 
+> sudo usermod -aG sudo "Username" 
+- Set Hostname -
+> sudo hostnamectl set-hostname "Hostname" 
+- Set Network Configurations - 
+> Sudo nano /etc/netplan/01-network-manager-all.yaml
 
-Set up Network interfaces - 
-configure
-set interfaces ethernet ethX description "Interface Description" 
-set interfaces ethernet ethX address "IPAddress/Mask"
-commit
-save
-exit
+> network: 
+>   version: 2
+>   renderer: networkd
+>   ethernets:
+>     ens18:
+>       dhcp4: no
+>       addresses: [10.0.17.120/24]
+>       routes:
+>         - to: default
+>           via: 10.0.17.2
+>       nameservers:
+>         addresses: [8.8.8.8, 8.8.4.4]
+
+## Fw01 configuration - 
+- Set hostname - 
+> configure
+> set system host-name fw01-jeffrey
+> commit
+> save
+> exit 
+- Set up Network interfaces - 
+> configure
+> set interfaces ethernet ethX description "Interface Description" 
+> set interfaces ethernet ethX address "IPAddress/Mask"
+> commit
+> save
+> exit
 
 Set up Gateway and DNS - 
 configure 
