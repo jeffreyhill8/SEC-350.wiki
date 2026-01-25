@@ -27,47 +27,47 @@
 
 ## Fw01 configuration - 
 ### Set hostname - 
-> configure
-> set system host-name fw01-jeffrey
-> commit
-> save
-> exit 
+>     configure
+>     set system host-name fw01-jeffrey
+>     commit
+>     save
+>     exit 
 ### Set up Network interfaces - 
-> configure
-> set interfaces ethernet ethX description "Interface Description" 
-> set interfaces ethernet ethX address "IPAddress/Mask"
-> commit
-> save
-> exit
+>     configure
+>     set interfaces ethernet ethX description "Interface Description" 
+>     set interfaces ethernet ethX address "IPAddress/Mask"
+>     commit
+>     save
+>     exit
 
-Set up Gateway and DNS - 
-configure 
-set protocols static route 0.0.0.0/0 next-hop 10.0.17.2
-set system name-server 10.0.17.2
-commit
-save
+### Set up Gateway and DNS - 
+>     configure 
+>     set protocols static route 0.0.0.0/0 next-hop 10.0.17.2
+>     set system name-server 10.0.17.2
+>     commit
+>     save
 
-Web01 Configuration - 
-Set hostname -
-sudo su 
-nmtui
-Set system hostname  
+## Web01 Configuration - 
+### Set hostname -
+>     sudo su 
+>     nmtui
+>     Set system hostname  
 
-Change IP address - 
-nmtui
-Edit a Connection
-ens18
-IPv4 Configuration 
-Change Addresses to 172.16.50.3/29
-Change Gateway and DNS servers to 172.16.50.2
+### Change IP address - 
+>     nmtui
+>     Edit a Connection
+>     ens18
+>     IPv4 Configuration 
+>     Change Addresses to 172.16.50.3/29
+>     Change Gateway and DNS servers to 172.16.50.2
 
-Create new Sudo User - 
-sudo su
-useradd "Username" 
-passwd "Username" 
-usermod -aG wheel "username" 
+### Create new Sudo User - 
+>     sudo su
+>     useradd "Username" 
+>     passwd "Username" 
+>     usermod -aG wheel "username" 
 
-Configuring fw01 for NAT and DNS Forwarding on fw01 - 
+## Configuring fw01 for NAT and DNS Forwarding on fw01 - 
 configure 
 set nat source rule 10 description "NAT FROM DMZ to WAN" 
 set nat source rule 10 outbound-interface name eth0
