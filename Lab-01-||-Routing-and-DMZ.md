@@ -2,14 +2,14 @@
 
 # Notes on Completion 
 ## Configuring rw01 - 
-- Change Password - 
+### Change Password - 
 > passwd 
-- Add new Sudo User Account - 
+### Add new Sudo User Account - 
 > sudo adduser "Username" 
 > sudo usermod -aG sudo "Username" 
-- Set Hostname -
+### Set Hostname -
 > sudo hostnamectl set-hostname "Hostname" 
-- Set Network Configurations - 
+### Set Network Configurations - 
 > Sudo nano /etc/netplan/01-network-manager-all.yaml
 
 > network: 
@@ -26,13 +26,13 @@
 >         addresses: [8.8.8.8, 8.8.4.4]
 
 ## Fw01 configuration - 
-- Set hostname - 
+### Set hostname - 
 > configure
 > set system host-name fw01-jeffrey
 > commit
 > save
 > exit 
-- Set up Network interfaces - 
+### Set up Network interfaces - 
 > configure
 > set interfaces ethernet ethX description "Interface Description" 
 > set interfaces ethernet ethX address "IPAddress/Mask"
