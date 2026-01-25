@@ -67,57 +67,58 @@
 >     passwd "Username" 
 >     usermod -aG wheel "username" 
 
-## Configuring fw01 for NAT and DNS Forwarding on fw01 - 
-configure 
-set nat source rule 10 description "NAT FROM DMZ to WAN" 
-set nat source rule 10 outbound-interface name eth0
-set nat source rule 10 source address 172.16.50.0/29
-set nat source rule 10 rule 10 translation address masquerade
-commit
-save
+### Configuring fw01 for NAT and DNS Forwarding on fw01 - 
+>     configure 
+>     set nat source rule 10 description "NAT FROM DMZ to WAN" 
+>     set nat source rule 10 outbound-interface name eth0
+>     set nat source rule 10 source address 172.16.50.0/29
+>     set nat source rule 10 rule 10 translation address masquerade
+>     commit
+>     save
 
-Configuring fw01 for DNS forwarding 
-set service dns forwarding listen-address 172.16.50.2
-set service dns forwarding allow-from 172.16.50.0/29
-set service dns forwarding system
-commit
-save 
+### Configuring fw01 for DNS forwarding 
+>     set service dns forwarding listen-address 172.16.50.2
+>     set service dns forwarding allow-from 172.16.50.0/29
+>     set service dns forwarding system
+>     commit
+>     save 
 
-log01 Configuration - 
-Set hostname -
-sudo su 
-nmtui
-Set system hostname  
+### Configure httpd on web01 - 
+>     sudo yum install httpd -y
+>     sudo systemctl start httpd
+>     sudo systemctl enable httpd
+>     sudo systemctl status httpd
 
-Change IP address - 
-nmtui
-Edit a Connection
-ens18
-IPv4 Configuration 
-Change Addresses to 172.16.50.5/29
-Change Gateway and DNS servers to 172.16.50.2
+### Configure Firewall on web01 - 
+>     sudo firewall-cmd --permanent --add-service=http
+>     sudo firewall-cmd --permanent --add-service=https
+>     sudo firewall-cmd --reload
 
-Create new Sudo User - 
-sudo su
-useradd "Username" 
-passwd "Username" 
-usermod -aG wheel "username" 
+## log01 Configuration - 
+### Set hostname -
+>     sudo su 
+>     nmtui
+>     Set system hostname  
 
-Configure httpd on web01 - 
-sudo yum install httpd -y
-sudo systemctl start httpd
-sudo systemctl enable httpd
-sudo systemctl status httpd
+### Change IP address - 
+>     nmtui
+>     Edit a Connection
+>     ens18
+>     IPv4 Configuration 
+>     Change Addresses to 172.16.50.5/29
+>     Change Gateway and DNS servers to 172.16.50.2
 
-Configure Firewall on web01 - 
-sudo firewall-cmd --permanent --add-service=http
-sudo firewall-cmd --permanent --add-service=https
-sudo firewall-cmd --reload
+### Create new Sudo User - 
+>     sudo su
+>     useradd "Username" 
+>     passwd "Username" 
+>     usermod -aG wheel "username" 
 
-Configuring rsyslog services on log01
-sudo firewall-cmd --permanent --add-port=514/udp # Allow UDP port 514
-sudo firewall-cmd --permanent --add-port=514/tcp # Allow TCP port 514
-sudo firewall-cmd --reload # Reload firewall to apply changes
-sudo firewall-cmd --list-ports # Verify the ports are open
+### Configuring rsyslog services on log01
+>     sudo firewall-cmd --permanent --add-port=514/udp # Allow UDP port 514
+>     sudo firewall-cmd --permanent --add-port=514/tcp # Allow TCP port 514
+>     sudo firewall-cmd --reload # Reload firewall to apply changes
+>     sudo firewall-cmd --list-ports # Verify the ports are open
 
+## Current Network Diagram After Lab01 Completion 
 <img width="461" height="539" alt="image" src="https://github.com/user-attachments/assets/4a5041ec-9a6d-4b15-869e-397d5b4ff894" />
