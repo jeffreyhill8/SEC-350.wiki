@@ -3,14 +3,14 @@
 # Notes on Completion 
 ## Configuring rw01 - 
 ### Change Password - 
-> passwd 
+>     passwd 
 ### Add new Sudo User Account - 
-> sudo adduser "Username" 
-> sudo usermod -aG sudo "Username" 
+>     sudo adduser "Username" 
+>     sudo usermod -aG sudo "Username" 
 ### Set Hostname -
-> sudo hostnamectl set-hostname "Hostname" 
+>     sudo hostnamectl set-hostname "Hostname" 
 ### Set Network Configurations - 
-> Sudo nano /etc/netplan/01-network-manager-all.yaml
+>     Sudo nano /etc/netplan/01-network-manager-all.yaml
  
 >     network:
 >       version: 2
