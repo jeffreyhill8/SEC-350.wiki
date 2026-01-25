@@ -116,3 +116,5 @@ sudo firewall-cmd --permanent --add-port=514/udp # Allow UDP port 514
 sudo firewall-cmd --permanent --add-port=514/tcp # Allow TCP port 514
 sudo firewall-cmd --reload # Reload firewall to apply changes
 sudo firewall-cmd --list-ports # Verify the ports are open
+
+<img width="461" height="539" alt="image" src="https://github.com/user-attachments/assets/4a5041ec-9a6d-4b15-869e-397d5b4ff894" />
