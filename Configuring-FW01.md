@@ -1,9 +1,17 @@
+## Change VyOS Password - 
+>     configure
+>     set system login user 'username' authentication plaintext-password 'new password' 
+>     commit
+>     save
+*Note to self, do not use special characters in vyos password or everything breaks and you can not get back into your account
+
 ## Set hostname - 
 >     configure
 >     set system host-name fw01-jeffrey
 >     commit
 >     save
 >     exit 
+
 ## Set up Network interfaces - 
 >     configure
 >     set interfaces ethernet ethX description "Interface Description" 
