@@ -1,4 +1,3 @@
-# Configuring rw01 - 
 ## Change Password - 
 >     passwd 
 ## Add new Sudo User Account - 
