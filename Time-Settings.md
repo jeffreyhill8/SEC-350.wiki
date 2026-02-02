@@ -7,8 +7,7 @@ In order to enhance your logs so that time stamp information is captured on Ubun
 
 # Rocky Linux 
 In order to enhace your logs so that time stamp information is captured on Rocky Linux is very similar to that of ubuntu, all you have to do is use vi or any other file editor you like and enter you syslog config file and put a comment over the line that says 
-[module(load="builtin:omfile" Template="RSYSLOG TraditionalFileFormat")] 
-as shown in the image below 
+module(load="builtin:omfile" Template="RSYSLOG TraditionalFileFormat") as shown in the image below 
 >     sudo vi /etc/rsyslog.conf
 
 <img width="725" height="496" alt="image" src="https://github.com/user-attachments/assets/589aaf00-e032-4c63-a748-c2b40014211f" />
