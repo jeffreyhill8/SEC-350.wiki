@@ -1,12 +1,15 @@
 # Lab01
 ## rw01 Configuring - 
 ### Change Password - 
->     passwd 
+>     passwd "New Password"
+
 ### Add new Sudo User Account - 
 >     sudo adduser "Username" 
 >     sudo usermod -aG sudo "Username" 
+
 ### Set Hostname -
 >     sudo hostnamectl set-hostname "Hostname" 
+
 ### Set Network Configurations - 
 >     Sudo nano /etc/netplan/01-network-manager-all.yaml
  
@@ -74,13 +77,32 @@
 >     passwd "Username" 
 >     usermod -aG wheel "username" 
 
-### Configuring rsyslog services on log01
->     sudo firewall-cmd --permanent --add-port=514/udp # Allow UDP port 514
->     sudo firewall-cmd --permanent --add-port=514/tcp # Allow TCP port 514
->     sudo firewall-cmd --reload # Reload firewall to apply changes
->     sudo firewall-cmd --list-ports # Verify the ports are open
-
 # Lab 02 
 ## MgMt Configuration 
+### Change Password - 
+>     passwd "New Password"
+
+### Add new Sudo User Account - 
+>     sudo adduser "Username" 
+>     sudo usermod -aG sudo "Username" 
+
+### Set Hostname -
+>     sudo hostnamectl set-hostname "Hostname" 
+
+### Set Network Configurations - 
+>     Sudo nano /etc/netplan/01-network-manager-all.yaml
+ 
+>     network:
+>       version: 2
+>       renderer: NetworkManager
+>       ethernets:
+>         ens18:
+>           dhcp4: no
+>           addresses: [172.16.150.10/24]
+>           routes:
+>             - to: default
+>               via: 172.16.150.2
+>           nameservers:
+>             addresses: [172.16.150.2]
 
 # Lab 03
