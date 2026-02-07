@@ -21,3 +21,7 @@ Uncomment appropriate lines and restart syslog service
 >     sudo systemctl enable --now rsyslog
 >     systemctl status rsyslog
 
+### Create file for connection with log01 
+>     sudo vi /etc/rsyslog.d/sec350.conf 
+<img width="904" height="46" alt="image" src="https://github.com/user-attachments/assets/b728b506-393a-4990-a79d-5e775a390bcc" />
+>     sudo systemctl restart rsyslog
