@@ -5,6 +5,28 @@
 >     save
 *Note to self, do not use special characters in vyos password or everything breaks and you can not get back into your account
 
+## Set hostname - 
+>     configure
+>     set system host-name fw01-jeffrey
+>     commit
+>     save
+>     exit 
+
+## Set up Network interfaces - 
+>     configure
+>     set interfaces ethernet ethX description "Interface Description" 
+>     set interfaces ethernet ethX address "IPAddress/Mask"
+>     commit
+>     save
+>     exit
+
+## Set up Gateway and DNS - 
+>     configure 
+>     set protocols static route 0.0.0.0/0 next-hop 10.0.17.2
+>     set system name-server 10.0.17.2
+>     commit
+>     save
+
 ## Configuring fw01 for NAT FROM DMZ to WAN - 
 >     configure 
 >     set nat source rule 10 description "NAT FROM DMZ to WAN" 
