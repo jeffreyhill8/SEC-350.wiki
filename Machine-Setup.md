@@ -1,5 +1,5 @@
 # Lab01
-## Configuring rw01 - 
+## rw01 Configuring - 
 ### Change Password - 
 >     passwd 
 ### Add new Sudo User Account - 
