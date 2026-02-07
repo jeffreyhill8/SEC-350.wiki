@@ -34,7 +34,7 @@ Uncomment appropriate lines and restart syslog service
 
 ### Web01 Changes to Forward Auth Events 
 >     sudo vi /etc/rsyslog.d/sec350.conf
-<img width="1119" height="100" alt="image" src="https://github.com/user-attachments/assets/d563fc9a-d0c4-4a04-844e-ec29a99686c9" />
+<img width="1113" height="98" alt="image" src="https://github.com/user-attachments/assets/2c888edb-0bcc-40a4-a241-139c62d9c56c" />
 
 
 ## Test rsyslog Messaging 
