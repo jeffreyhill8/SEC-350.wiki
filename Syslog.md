@@ -25,3 +25,11 @@ Uncomment appropriate lines and restart syslog service
 >     sudo vi /etc/rsyslog.d/sec350.conf 
 <img width="904" height="46" alt="image" src="https://github.com/user-attachments/assets/b728b506-393a-4990-a79d-5e775a390bcc" />
 >     sudo systemctl restart rsyslog
+
+## Test rsyslog Messaging 
+### Send a message from web01 -> log01 
+>     sudo systemctl restart rsyslog
+>     logger -t test "Test Message" 
+
+### Look at test Message on log01 
+>     sudo tail -f /var/log/messages 
