@@ -1,4 +1,4 @@
-# Notes on Completion 
+# Lab01
 ## Configuring rw01 - 
 ### Change Password - 
 >     passwd 
@@ -80,5 +80,7 @@
 >     sudo firewall-cmd --reload # Reload firewall to apply changes
 >     sudo firewall-cmd --list-ports # Verify the ports are open
 
-## Current Network Diagram After Lab01 Completion 
-<img width="461" height="539" alt="image" src="https://github.com/user-attachments/assets/4a5041ec-9a6d-4b15-869e-397d5b4ff894" />
+# Lab 02 
+## MgMt Configuration 
+
+# Lab 03
