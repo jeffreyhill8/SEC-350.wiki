@@ -78,7 +78,7 @@
 >     usermod -aG wheel "username" 
 
 # Lab 02 
-## MgMt Configuration 
+## Mgmt01 Configuration 
 ### Change Password - 
 >     passwd "New Password"
 
