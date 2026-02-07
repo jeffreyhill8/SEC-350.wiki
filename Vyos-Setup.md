@@ -27,6 +27,12 @@
 >     commit
 >     save
 
+## Turn on SSH and Secure with RSA Key Based Authentication 
+>     ssh-keygen
+>     #Press Enter for Default location
+>     #Either Enter passphrase or press enter for no passphrase 
+>     ssh-copy-id "user@ipaddress"
+
 ## Configuring fw01 for NAT FROM DMZ to WAN - 
 >     configure 
 >     set nat source rule 10 description "NAT FROM DMZ to WAN" 
@@ -53,3 +59,9 @@
 >     set service dns forwarding system
 >     commit
 >     save 
+
+## How to Log Authpriv Messages
+>     Configure
+>     set system syslog remote 172.16.50.5 facility authpriv level info
+>     commit
+>     save
