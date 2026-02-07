@@ -1,6 +1,3 @@
-# Main Overview 
-This lab marks the start of our network, we configure a total of four different machines, first we have out RW01 machine which is our road warrior linux laptop, this laptop sits outside our organizations network. Second we see our fire wall, this firewall is a vyos router/firewall whose main goal is to connect the SEC-350 ISP, DMZ, and LAN networks to one another. Then we have our LOG01 and WEB01 machines, WEB01 is our organizations web server run in the DMZ and the LOG01 machine is the organizations Rocky log server which we have currently running in our DMZ but this will change later. We do initial configurations of each of these machines as well as configure rsyslog services between WEB and LOG. 
-
 # Notes on Completion 
 ## Configuring rw01 - 
 ### Change Password - 
