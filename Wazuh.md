@@ -20,3 +20,9 @@
 >     sudo systemctl daemon-reload
 >     sudo systemctl enable wazuh-agent
 >     sudo systemctl start wazuh-agent 
+
+## Agent File Location and Directory Structure
+- All Wazuh agent files are located in `/var/ossec/` on Linux systems
+- Navigate to the directory and explore the structure
+>     cd /var/ossec/
+>     ls -la
