@@ -65,3 +65,137 @@
 >     set system syslog remote 172.16.50.5 facility authpriv level info
 >     commit
 >     save
+
+## FW-01 Firewall Rules 
+### WAN-to-DMZ
+>     configure
+>     set firewall ipv4 name WAN-to-DMZ rule 10 action accept
+>     set firewall ipv4 name WAN-to-DMZ rule 10 destination address <web01_IP_address>
+>     set firewall ipv4 name WAN-to-DMZ rule 10 destination port 80
+>     set firewall ipv4 name WAN-to-DMZ rule 10 protocol tcp
+>     commit
+>     save
+
+### DMZ-to-WAN
+>     configure
+>     set firewall ipv4 name DMZ-to-WAN rule 1 action accept
+>     set firewall ipv4 name DMZ-to-WAN rule 1 state established
+>     set firewall ipv4 name DMZ-to-WAN rule 1 state related
+>     commit
+>     save
+
+### DMZ-to-LAN
+>     configure
+>     set firewall ipv4 name DMZ-to-LAN default-action drop
+>     set firewall ipv4 name LAN-to-DMZ default-action drop
+>     set firewall ipv4 name DMZ-to-LAN default-log
+>     set firewall ipv4 name LAN-to-DMZ default-log
+>     commit
+>     save
+
+>     configure
+>     set firewall zone DMZ from LAN firewall name LAN-to-DMZ
+>     set firewall zone LAN from DMZ firewall name DMZ-to-LAN
+>     commit
+>     save
+
+### LAN-to-WAN
+>     configure
+>     set firewall ipv4 name LAN-to-WAN default-action drop
+>     set firewall ipv4 name LAN-to-WAN default-log
+>     set firewall ipv4 name LAN-to-WAN rule 1 action accept
+>     set firewall ipv4 name LAN-to-WAN rule 1 state new
+>     commit
+>     save
+
+>     configure
+>     set firewall zone WAN from LAN firewall name LAN-to-WAN
+>     commit
+>     save
+
+### WAN-to-LAN
+>     configure
+>     set firewall ipv4 name WAN-to-LAN default-action drop
+>     set firewall ipv4 name WAN-to-LAN default-log
+>     set firewall ipv4 name WAN-to-LAN rule 1 action accept
+>     set firewall ipv4 name WAN-to-LAN rule 1 state established
+>     set firewall ipv4 name WAN-to-LAN rule 1 state related
+>     commit
+>     save
+
+>     configure
+>     set firewall zone LAN from WAN firewall name WAN-to-LAN
+>     commit
+>     save
+
+### LAN-to-DMZ
+>     configure
+>     set firewall ipv4 name LAN-to-DMZ rule 1 action accept
+>     set firewall ipv4 name LAN-to-DMZ rule 1 state established
+>     set firewall ipv4 name LAN-to-DMZ rule 1 state related
+>     set firewall ipv4 name LAN-to-DMZ rule 10 action accept
+>     set firewall ipv4 name LAN-to-DMZ rule 10 destination address <web01_IP>
+>     set firewall ipv4 name LAN-to-DMZ rule 10 destination port 80
+>     set firewall ipv4 name LAN-to-DMZ rule 10 protocol tcp
+>     set firewall ipv4 name LAN-to-DMZ rule 20 action accept
+>     set firewall ipv4 name LAN-to-DMZ rule 20 source address <mgmt01_IP>
+>     set firewall ipv4 name LAN-to-DMZ rule 20 destination port 22
+>     set firewall ipv4 name LAN-to-DMZ rule 20 protocol tcp
+>     commit
+>     save
+
+### DMZ-to-LAN
+>     configure
+>     set firewall ipv4 name DMZ-to-LAN rule 1 action accept
+>     set firewall ipv4 name DMZ-to-LAN rule 1 state established
+>     set firewall ipv4 name DMZ-to-LAN rule 1 state related
+>     set firewall ipv4 name DMZ-to-LAN rule 10 action accept
+>     set firewall ipv4 name DMZ-to-LAN rule 10 destination address 172.16.200.10
+>     set firewall ipv4 name DMZ-to-LAN rule 10 destination port 1514,1515
+>     set firewall ipv4 name DMZ-to-LAN rule 10 protocol tcp
+>     commit
+>     save
+
+## MGMT-FW Firewall Rules 
+### LAN-to-MGMT
+>     configure
+>     set firewall ipv4 name LAN-to-MGMT default-action drop
+>     set firewall ipv4 name LAN-to-MGMT default-log
+>     set firewall ipv4 name LAN-to-MGMT rule 1 action accept
+>     set firewall ipv4 name LAN-to-MGMT rule 1 state established
+>     set firewall ipv4 name LAN-to-MGMT rule 1 state related
+>     set firewall ipv4 name LAN-to-MGMT rule 10 action accept
+>     set firewall ipv4 name LAN-to-MGMT rule 10 destination address <wazuh_IP>
+>     set firewall ipv4 name LAN-to-MGMT rule 10 destination port 1514,1515
+>     set firewall ipv4 name LAN-to-MGMT rule 10 protocol tcp
+>     set firewall ipv4 name LAN-to-MGMT rule 20 action accept
+>     set firewall ipv4 name LAN-to-MGMT rule 20 source address <mgmt01_IP>
+>     set firewall ipv4 name LAN-to-MGMT rule 20 destination address <wazuh_IP>
+>     set firewall ipv4 name LAN-to-MGMT rule 20 destination port 443
+>     set firewall ipv4 name LAN-to-MGMT rule 20 protocol tcp
+>     set firewall ipv4 name LAN-to-MGMT rule 30 action accept
+>     set firewall ipv4 name LAN-to-MGMT rule 30 source address <mgmt01_IP>
+>     set firewall ipv4 name LAN-to-MGMT rule 30 destination address <wazuh_IP>
+>     set firewall ipv4 name LAN-to-MGMT rule 30 destination port 22
+>     set firewall ipv4 name LAN-to-MGMT rule 30 protocol tcp
+>     commit
+>     save
+
+### MGMT-to-LAN 
+>     configure
+>     set firewall ipv4 name MGMT-to-LAN default-action drop
+>     set firewall ipv4 name MGMT-to-LAN default-log
+>     set firewall ipv4 name MGMT-to-LAN rule 1 action accept
+>     set firewall ipv4 name MGMT-to-LAN rule 1 state established
+>     set firewall ipv4 name MGMT-to-LAN rule 1 state related
+>     set firewall ipv4 name MGMT-to-LAN rule 10 action accept
+>     set firewall ipv4 name MGMT-to-LAN rule 10 destination address 172.16.0.0/12
+>     commit
+>     save
+
+### Assign firewalls to zones 
+>     configure
+>     set firewall zone MGMT from LAN firewall name LAN-to-MGMT
+>     set firewall zone LAN from MGMT firewall name MGMT-to-LAN
+>     commit
+>     save
