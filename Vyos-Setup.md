@@ -33,7 +33,8 @@
 >     #Either Enter passphrase or press enter for no passphrase 
 >     ssh-copy-id "user@ipaddress"
 
-## Configuring fw01 for NAT FROM DMZ to WAN - 
+## NAT Configurations
+### Configuring fw01 for NAT FROM DMZ to WAN - 
 >     configure 
 >     set nat source rule 10 description "NAT FROM DMZ to WAN" 
 >     set nat source rule 10 outbound-interface name eth0
@@ -42,7 +43,7 @@
 >     commit
 >     save
 
-## Configuring fw01 for NAT FROM LAN to WAN 
+### Configuring fw01 for NAT FROM LAN to WAN 
 >     configure
 >     set nat source rule 20 description "NAT FROM LAN to WAN"
 >     set nat source rule 20 outbound-interface name eth0
@@ -50,6 +51,14 @@
 >     set nat source rule 20 translation address masquerade
 >     commit
 >     save
+
+### Configure fw01 for NAT Destination rules from HTTP->WEB01
+>     set nat destination rule 10 description 'HTTP->WEB01'
+>     set nat destination rule 10 inbound-interface name eth0
+>     set nat destination rule 10 protocol 'tcp'
+>     set nat destination rule 10 destination port '80'
+>     set nat destination rule 10 translation address '192.168.0.100'
+>     set nat destination rule 10 translation port '80'
 
 ## Configuring fw01 for DNS forwarding 
 >     configure
