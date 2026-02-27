@@ -26,3 +26,7 @@
 - Navigate to the directory and explore the structure
 >     cd /var/ossec/
 >     ls -la
+
+
+
+wget https://packages.wazuh.com/4.x/apt/pool/main/w/wazuh-agent/wazuh-agent_4.3.0-1_amd64.deb
