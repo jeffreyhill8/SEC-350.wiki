@@ -85,6 +85,21 @@
 >     commit
 >     save
 
+>     configure
+>     set firewall ipv4 name WAN-to-DMZ rule 20 action accept
+>     set firewall ipv4 name WAN-to-DMZ rule 20 protocol icmp
+>     set firewall ipv4 name WAN-to-DMZ rule 20 destination address 172.16.50.4
+>     commit
+>     save
+
+>     configure
+>     set firewall ipv4 name WAN-to-DMZ rule 30 action accept
+>     set firewall ipv4 name WAN-to-DMZ rule 30 protocol tcp
+>     set firewall ipv4 name WAN-to-DMZ rule 30 destination address 172.16.50.4
+>     set firewall ipv4 name WAN-to-DMZ rule 30 destination port 22
+>     commit
+>     save
+
 ### DMZ-to-WAN
 >     configure
 >     set firewall ipv4 name DMZ-to-WAN rule 1 action accept
