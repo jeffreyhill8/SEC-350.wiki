@@ -105,8 +105,6 @@
 >           nameservers:
 >             addresses: [172.16.150.2]
 
-ssh-keygen -t rsa -b 4096 -C "jump box key" -f ~/.ssh/jump_key
-
 # Lab 06
 ## Jump Configuration 
 ### Add new Sudo User Account - 
@@ -133,12 +131,3 @@ ssh-keygen -t rsa -b 4096 -C "jump box key" -f ~/.ssh/jump_key
 
 ### Creation of Passwordless User
 >     sudo adduser --disabled-password --gecos "" yourname-jump
-
-
-Now set up the .ssh directory and authorized_keys for that user:
-
-sudo mkdir -p /home/yourname-jump/.ssh
-sudo touch /home/yourname-jump/.ssh/authorized_keys
-sudo chmod 700 /home/yourname-jump/.ssh
-sudo chmod 600 /home/yourname-jump/.ssh/authorized_keys
-sudo chown -R yourname-jump:yourname-jump /home/yourname-jump/.ssh
