@@ -105,4 +105,40 @@
 >           nameservers:
 >             addresses: [172.16.150.2]
 
-# Lab 03
+ssh-keygen -t rsa -b 4096 -C "jump box key" -f ~/.ssh/jump_key
+
+# Lab 06
+## Jump Configuration 
+### Add new Sudo User Account - 
+>     sudo adduser "Username" 
+>     sudo usermod -aG sudo "Username" 
+
+### Set Hostname -
+>     sudo hostnamectl set-hostname "Hostname" 
+
+### Set Network Configurations - 
+>     Sudo nano /etc/netplan/01-network-manager-all.yaml
+ 
+>     network:
+>       version: 2
+>       ethernets:
+>         ens18:
+>           dhcp4: no
+>           addresses: [172.16.50.4/29]
+>           routes:
+>             - to: default
+>               via: 172.16.50.2
+>           nameservers:
+>             addresses: [172.16.50.2]
+
+### Creation of Passwordless User
+>     sudo adduser --disabled-password --gecos "" yourname-jump
+
+
+Now set up the .ssh directory and authorized_keys for that user:
+
+sudo mkdir -p /home/yourname-jump/.ssh
+sudo touch /home/yourname-jump/.ssh/authorized_keys
+sudo chmod 700 /home/yourname-jump/.ssh
+sudo chmod 600 /home/yourname-jump/.ssh/authorized_keys
+sudo chown -R yourname-jump:yourname-jump /home/yourname-jump/.ssh
