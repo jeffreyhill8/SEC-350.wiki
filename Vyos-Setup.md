@@ -60,6 +60,16 @@
 >     set nat destination rule 10 translation address '192.168.0.100'
 >     set nat destination rule 10 translation port '80'
 
+### Port Forward TCP/22 to Jump on fw01
+>     configure
+>     set nat destination rule 22 inbound-interface eth0
+>     set nat destination rule 22 protocol tcp
+>     set nat destination rule 22 destination port 22
+>     set nat destination rule 22 translation address 172.16.50.4
+>     set nat destination rule 22 translation port 22
+>     commit
+>     save
+
 ## Configuring fw01 for DNS forwarding 
 >     configure
 >     set service dns forwarding listen-address 172.16.50.2
