@@ -233,3 +233,38 @@
 >     set firewall zone LAN from MGMT firewall name MGMT-to-LAN
 >     commit
 >     save
+
+## Firewall Rules to allow wks to Join Created Domain 
+
+### Edge01 Configurations 
+>     set firewall group port-group AD-TCP port 53
+>     set firewall group port-group AD-TCP port 88
+>     set firewall group port-group AD-TCP port 135
+>     set firewall group port-group AD-TCP port 139
+>     set firewall group port-group AD-TCP port 389
+>     set firewall group port-group AD-TCP port 445
+>     set firewall group port-group AD-TCP port 464
+>     set firewall group port-group AD-TCP port 636
+>     set firewall group port-group AD-TCP port 3268
+
+>     set firewall group port-group AD-UDP port 53
+>     set firewall group port-group AD-UDP port 88
+>     set firewall group port-group AD-UDP port 123
+>     set firewall group port-group AD-UDP port 389
+>     set firewall group port-group AD-UDP port 464
+
+>     set firewall name LAN-to-MGMT rule 10 action accept
+>     set firewall name LAN-to-MGMT rule 10 protocol tcp
+>     set firewall name LAN-to-MGMT rule 10 destination group port-group AD-TCP
+
+>     set firewall name LAN-to-MGMT rule 11 action accept
+>     set firewall name LAN-to-MGMT rule 11 protocol udp
+>     set firewall name LAN-to-MGMT rule 11 destination group port-group AD-UDP
+>     commit
+>     save 
+
+>     set firewall name LAN-to-MGMT rule 12 action accept
+>     set firewall name LAN-to-MGMT rule 12 protocol tcp
+>     set firewall name LAN-to-MGMT rule 12 destination port 49152-65535
+>     commit
+>     save
